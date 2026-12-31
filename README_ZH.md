@@ -7,11 +7,11 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-4B584F?style=flat-square)
 ![Version](https://img.shields.io/badge/version-v1.0.0-A9651A?style=flat-square)
 
-面向 Windows 10 / 11 的本地只读主机痕迹体检工具。版本 `v1.0.0`，Python 3.10+，仅使用标准库，MIT License。
+HOSTCHECK 是一个面向 Windows 10 / 11 的本地只读主机痕迹体检工具，想回答一个很实际的问题：**“我的电脑是不是中了招？”** 版本 `v1.0.0`，要求 Python 3.10 及以上，仅使用标准库，MIT License。
 
-HOSTCHECK 把开机自启、账号、远程入口、网络配置、浏览器扩展、证书与防护等位置的异常整理成 18 条可解释规则。点击“开始检查”后，程序在本机只读采集并逐条判定，给出评分、证据位置、判定依据、误报说明和只读人工复核步骤。工具不修改系统配置，不自动修复，不联网，不上传数据。
+它把开机自启、账号、远程入口、网络配置、浏览器扩展、证书与防护等位置的常见异常整理成 18 条可解释规则。点击“开始检查”后，程序在本机只读采集、逐条判定，并给出评分、证据位置、判定依据、误报说明和只读人工复核步骤。工具不修改系统配置、不自动修复、不联网、不上传数据。
 
-**在线演示**：启用 GitHub Pages 后访问仓库 Pages 地址；也可以直接打开 [`docs/index.html`](docs/index.html) 查看静态演示。演示页面使用内置示例数据，不会读取本机信息。
+**在线演示**：https://wpd623.github.io/HOSTCHECK/ · [静态演示源文件](docs/index.html)。演示页面使用内置示例数据，不会读取本机信息。
 
 ![HOSTCHECK 演示](docs/gif/demo.gif)
 
