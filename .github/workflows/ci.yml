@@ -29,7 +29,7 @@ jobs:
         run: |
           $required = @(
             'app.py', 'start.bat', 'requirements.txt', 'LICENSE',
-            'README.md', 'README_EN.md', 'CHANGELOG.md', 'ROADMAP.md',
+            'README.md', 'README_ZH.md', 'CHANGELOG.md', 'ROADMAP.md',
             'html/index.html', 'css/styles.css', 'js/main.js',
             'docs/index.html', 'docs/gif/demo.gif',
             'docs/images/architecture-zh.png', 'docs/images/architecture-en.png',
