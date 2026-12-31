@@ -1,0 +1,29 @@
+/* 在线演示模式补充样式 */
+.demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 24px;
+  border-bottom: 1px solid rgba(154, 107, 32, .22);
+  background: #f6efe0;
+  color: #6f4b16;
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.demo-banner-tag {
+  flex: none;
+  padding: 2px 8px;
+  border: 1px solid rgba(154, 107, 32, .35);
+  border-radius: 999px;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+[data-theme="dark"] .demo-banner {
+  background: rgba(154, 107, 32, .14);
+  color: #e2c18c;
+  border-bottom-color: rgba(226, 193, 140, .22);
+}
+@media (max-width: 720px) {
+  .demo-banner { padding: 9px 16px; align-items: flex-start; flex-wrap: wrap; gap: 6px 10px; }
+}
