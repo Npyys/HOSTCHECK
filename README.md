@@ -1,196 +1,196 @@
-# 电脑被黑了吗 · HOSTCHECK
+# HOSTCHECK · Has my computer been compromised?
 
-[English](README_EN.md) | 中文
+English | [中文](README_ZH.md)
 
 ![License](https://img.shields.io/badge/license-MIT-1D5A43?style=flat-square)
 ![Python](https://img.shields.io/badge/python-3.10%2B-1D5A43?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-4B584F?style=flat-square)
 ![Version](https://img.shields.io/badge/version-v1.0.0-A9651A?style=flat-square)
 
-面向 Windows 10 / 11 的本地只读主机痕迹体检工具。版本 `v1.0.0`，Python 3.10+，仅使用标准库，MIT License。
+A local, read-only host inspection tool for Windows 10 / 11. Version `v1.0.0`, Python 3.10+, standard library only, MIT License.
 
-HOSTCHECK 把开机自启、账号、远程入口、网络配置、浏览器扩展、证书与防护等位置的异常整理成 18 条可解释规则。点击“开始检查”后，程序在本机只读采集并逐条判定，给出评分、证据位置、判定依据、误报说明和只读人工复核步骤。工具不修改系统配置，不自动修复，不联网，不上传数据。
+HOSTCHECK organizes common intrusion traces and risky configurations into 18 explainable rules covering startup persistence, accounts, remote access, network settings, browser extensions, certificates and protection. Click “开始检查” (Start check) and the tool collects data locally, evaluates every rule, and produces a score with evidence locations, reasoning, false-positive notes and read-only manual verification steps. It does not modify system settings, does not auto-remediate, does not access the network and does not upload data.
 
-**在线演示**：启用 GitHub Pages 后访问仓库 Pages 地址；也可以直接打开 [`docs/index.html`](docs/index.html) 查看静态演示。演示页面使用内置示例数据，不会读取本机信息。
+**Online demo**: after GitHub Pages is enabled, use the repository Pages URL; or open [`docs/index.html`](docs/index.html) directly for the static demo. The demo uses built-in sample data and never reads the local machine.
 
-![HOSTCHECK 演示](docs/gif/demo.gif)
+![HOSTCHECK demo](docs/gif/demo.gif)
 
-## 特点
+## Highlights
 
-- **18 条规则，覆盖 8 类位置**：持久化启动、账号与登录、远程入口、网络与劫持、进程与服务、浏览器扩展、证书与防护、系统痕迹。
-- **只读采集**：读取注册表、计划任务 XML、进程快照、本地管理员组、hosts、证书存储以及 Chrome / Edge 配置；不写注册表、不结束进程、不修改系统设置。
-- **每条发现都有依据**：展示证据位置、判定逻辑、误报说明和只读人工复核步骤，方便自行核对。
-- **处置后复检**：把“已处理 / 已加白 / 已确认”标记为复检基线，下次重新采集后对比已消除、仍存在和新增项。
-- **历史记录持久化**：按“主机名 + 用户名”保存在程序目录 `data/history/`，换端口、重启或更换浏览器后仍可查看。
-- **脱敏离线报告**：导出的单文件 HTML 自动隐藏主机名、用户名和个人目录路径，并附带 SHA-256 完整性摘要，双击即可离线查看或打印。
-- **检查前环境自检**：首页显示 Python 版本、Windows 版本与架构、当前权限，并说明普通用户下 R-16 的读取限制。
-- **零第三方依赖**：只需要 Python 3.10 及以上版本，不需要 `pip install`。
+- **18 rules across 8 areas**: startup persistence, accounts and logon, remote access, network and hijacking, processes and services, browser extensions, certificates and protection, system artifacts.
+- **Read-only collection**: reads the registry, scheduled task XML, process snapshots, local administrators, hosts file, certificate stores and Chrome / Edge configuration. It does not write to the registry, kill processes or change system settings.
+- **Evidence for every finding**: each item includes evidence location, rule logic, false-positive notes and read-only verification steps.
+- **Post-remediation recheck**: mark items as handled, whitelisted or acknowledged, run a new scan, and compare resolved, remaining and newly added findings.
+- **Persistent local history**: stored per host and user under `data/history/`, so records survive port changes, restarts and new browser sessions.
+- **Redacted offline report**: a single-file HTML report hides hostname, username and personal directories, includes a SHA-256 integrity digest, and opens offline or prints directly.
+- **Pre-scan environment check**: the home page shows Python version, Windows version, architecture and current privilege level, including the R-16 limitation for standard users.
+- **Zero third-party dependencies**: Python 3.10+ is enough; no `pip install` is required.
 
-## 架构与检查流程
+## Architecture and Inspection Flow
 
-![HOSTCHECK 架构与检查流程](docs/images/architecture-zh.png)
+![HOSTCHECK architecture and inspection flow](docs/images/architecture-en.png)
 
-采集层只读取系统配置，规则引擎完成 18 条规则判定与评分，本机服务通过 `127.0.0.1` 提供页面与接口，前端负责报告展示、复检与导出；全链路不包含任何系统写入或联网步骤。
+The collection layer reads system configuration only. The rule engine evaluates 18 rules and computes the score. A local service exposes the page and API on `127.0.0.1`, and the frontend handles reports, rechecks and exports. Nothing in the flow writes to the system or calls the network.
 
-## 界面截图
+## Screenshots
 
-截图来自在线演示，使用内置示例数据。
+Screenshots are taken from the online demo with sample data.
 
-| 概览 | 体检报告 |
+| Overview | Report |
 | :-: | :-: |
-| ![概览](docs/images/01-home.png) | ![体检报告](docs/images/03-report.png) |
-| **发现详情：误报说明与人工复核** | **导出报告** |
-| ![发现详情](docs/images/04-finding-detail.png) | ![导出报告](docs/images/06-export.png) |
-| **检查过程** | **历史记录** |
-| ![检查过程](docs/images/02-scanning.png) | ![历史记录](docs/images/07-history.png) |
+| ![Overview](docs/images/01-home.png) | ![Report](docs/images/03-report.png) |
+| **Finding detail: false-positive notes and manual checks** | **Export** |
+| ![Finding detail](docs/images/04-finding-detail.png) | ![Export](docs/images/06-export.png) |
+| **Scan progress** | **History** |
+| ![Scanning](docs/images/02-scanning.png) | ![History](docs/images/07-history.png) |
 
-更多截图见 [`docs/images/`](docs/images/)。
+More screenshots are available in [`docs/images/`](docs/images/).
 
-## 快速开始
+## Quick Start
 
-运行要求：Windows 10 / 11 x64、Python 3.10 及以上。无需安装第三方库。
+Requirements: Windows 10 / 11 x64, Python 3.10 or newer. No third-party packages are required.
 
-### 方式一：一键启动
+### Option 1: one-click launcher
 
-双击 `start.bat`。脚本会检查 Python 版本和页面资源，启动本地服务并自动打开浏览器。
+Double-click `start.bat`. The script checks the Python version and page assets, starts the local service and opens the browser.
 
-### 方式二：在 PyCharm 中运行
+### Option 2: run in PyCharm
 
-1. 用 PyCharm 打开发布目录。
-2. 选择 Python 3.10+ 解释器（标准库即可，不需要额外安装包）。
-3. 右键 `app.py`，选择 Run。
-4. 控制台会输出本机地址并自动打开浏览器，在页面中点击“开始检查”。
+1. Open the release folder in PyCharm.
+2. Select a Python 3.10+ interpreter. The standard library is sufficient.
+3. Right-click `app.py` and choose Run.
+4. The console prints the local address and opens the browser. Click “开始检查” on the page.
 
-### 方式三：命令行
+### Option 3: command line
 
 ```powershell
-python app.py                    # 启动本机页面并打开浏览器
-python app.py --no-browser       # 只启动服务，不打开浏览器
-python app.py --port 8765        # 指定端口（默认随机空闲端口）
-python app.py --json             # 不启动页面，终端输出 JSON 报告
+python app.py                    # start the local page and open the browser
+python app.py --no-browser       # start the service only
+python app.py --port 8765        # specify a port (a free port is chosen by default)
+python app.py --json             # print the JSON report in the terminal
 python app.py --json --out report.json
 python app.py --version
 ```
 
-服务只监听 `127.0.0.1`，不会对局域网或公网开放。首次启动时不会自动采集，需要在页面中点击“开始检查”。
+The service listens on `127.0.0.1` only. The first page load does not start collection; you need to click “开始检查”.
 
-## 使用流程
+## Workflow
 
-1. **环境自检**：首页会显示 Python 版本、系统版本、架构和当前权限。普通用户下其余 17 条规则正常执行，R-16 的 Defender 排除项读取受限时会标记为“未完成检查”，不扣分。
-2. **开始检查**：点击“开始检查”，程序采集本机配置并执行 18 条规则，通常耗时 3–10 秒。
-3. **查看报告**：报告给出综合评分、风险分布、分项结果以及每条发现的证据、判定依据、误报说明和人工复核步骤。
-4. **处置后复检**：手动处理完问题后重新检查，页面会对比两次采集结果，确认问题是否真正消失。
-5. **导出与留档**：支持导出脱敏离线 HTML、JSON、Markdown 处置清单、分享长图，或使用浏览器打印为 PDF。
+1. **Environment check**: the home page shows Python version, Windows version, architecture and privileges. Standard users can run the other 17 rules normally; if R-16 cannot read Defender exclusions, that part is marked as not completed and does not deduct points.
+2. **Start check**: collection and rule evaluation usually take 3–10 seconds.
+3. **Review the report**: the report shows the overall score, risk distribution, per-category results, evidence, rule reasoning, false-positive notes and manual verification steps.
+4. **Recheck after remediation**: after fixing an issue manually, run the scan again to confirm whether it is actually gone.
+5. **Export**: redacted offline HTML, JSON, Markdown checklist, share image, or print to PDF through the browser.
 
-样例报告见 [`docs/samples/hostcheck-report-sample.html`](docs/samples/hostcheck-report-sample.html)（基于示例数据生成）。
+Sample report: [`docs/samples/hostcheck-report-sample.html`](docs/samples/hostcheck-report-sample.html) (generated from sample data).
 
-## 规则概览
+## Rule Overview
 
-| 编号 | 类别 | 规则 | 等级 |
+| ID | Area | Rule | Level |
 |---|---|---|---|
-| R-01 | 持久化启动 | 常规软件开机自启核验 | 提示 |
-| R-02 | 持久化启动 | 启动项命令行指向脚本宿主或异常参数 | 中危 |
-| R-03 | 持久化启动 | 临时目录无签名自启项 | 中危 |
-| R-04 | 持久化启动 | 计划任务编码执行特征 | 高危 |
-| R-05 | 账号与登录 | 管理员组成员核对 | 提示 |
-| R-06 | 账号与登录 | 自动登录与凭据保存 | 低危 |
-| R-07 | 远程入口 | 远程桌面与放行规则 | 中危 |
-| R-08 | 远程入口 | 远程控制软件识别 | 低危 |
-| R-09 | 网络与劫持 | hosts 映射比对 | 低危 |
-| R-10 | 网络与劫持 | 系统与浏览器代理 | 低危 |
-| R-11 | 网络与劫持 | 监听端口与对外连接 | 中危 |
-| R-12 | 进程与服务 | 隐藏窗口脚本宿主进程 | 高危 |
-| R-13 | 进程与服务 | 可疑服务与驱动注册 | 中危 |
-| R-14 | 浏览器扩展 | 扩展权限与加载来源 | 中危 |
-| R-15 | 浏览器扩展 | 浏览器主页与搜索劫持 | 低危 |
-| R-16 | 证书与防护 | Defender 排除项与实时防护 | 高危 |
-| R-17 | 证书与防护 | 未知根证书与防护组件 | 中危 |
-| R-18 | 系统痕迹 | 系统版本与补丁 | 提示 |
+| R-01 | Persistence | Normal software startup items | Info |
+| R-02 | Persistence | Startup command points to script host or unusual arguments | Medium |
+| R-03 | Persistence | Unsigned startup item in a temporary or writable directory | Medium |
+| R-04 | Persistence | Encoded execution in scheduled tasks | High |
+| R-05 | Accounts | Local administrators group review | Info |
+| R-06 | Accounts | Autologon and stored credentials | Low |
+| R-07 | Remote access | Remote Desktop and firewall allow rule | Medium |
+| R-08 | Remote access | Remote control software detection | Low |
+| R-09 | Network | hosts file mapping review | Low |
+| R-10 | Network | System and browser proxy | Low |
+| R-11 | Network | Listening ports and outbound connections | Medium |
+| R-12 | Processes | Hidden-window script host processes | High |
+| R-13 | Processes | Suspicious service or driver registration | Medium |
+| R-14 | Browser | Extension permissions and load source | Medium |
+| R-15 | Browser | Homepage and search hijacking | Low |
+| R-16 | Protection | Defender exclusions and real-time protection | High |
+| R-17 | Protection | Unknown root certificates and security components | Medium |
+| R-18 | Artifacts | Windows version and patch level context | Info |
 
-每条规则的完整说明、数据来源与判定条件可在页面“规则库”中查看。提示类规则不扣分，主要用于人工核对；配置类风险不等同于已经入侵，报告会说明其可能来源。
+Detailed data sources and decision conditions for each rule are available in the “规则库” (Rule library) page. Info-level rules do not deduct points and are mainly for manual review. Configuration risks are not proof of compromise, and the report explains possible legitimate causes.
 
-## 报告与导出
+## Reports and Export
 
-- **脱敏离线 HTML**：单文件报告，隐藏主机名、用户名以及 `C:\Users\...`、`/home/...` 路径，包含评分、发现、证据、判定依据、误报说明、人工复核步骤、处置建议与报告完整性摘要。
-- **JSON 报告**：保留完整字段，便于二次处理或归档。
-- **Markdown 处置清单**：按发现列出待处理项、证据与处置步骤。
-- **分享长图**：只包含评分与风险标题，不包含账户名和本机路径。
-- **打印 / 存为 PDF**：调用浏览器打印功能，自动隐藏导航与按钮。
+- **Redacted offline HTML**: single-file report; hides hostname, username and `C:\Users\...` / `/home/...` paths; includes score, findings, evidence, reasoning, false-positive notes, manual checks, recommendations and an integrity digest.
+- **JSON report**: complete fields for archiving or further processing.
+- **Markdown checklist**: pending items with evidence and recommended actions, one item at a time.
+- **Share image**: score and risk titles only, without account names or local paths.
+- **Print / Save as PDF**: uses browser printing and hides navigation and buttons.
 
-## 目录结构
+## Project Layout
 
 ```text
 hostcheck-release/
-├─ app.py                  # 程序入口
-├─ start.bat               # Windows 一键启动脚本
-├─ requirements.txt        # 运行环境说明（无第三方依赖）
-├─ CHANGELOG.md            # 版本变更记录（中英文）
-├─ ROADMAP.md              # 维护方向与边界（中英文）
+├─ app.py                  # entry point
+├─ start.bat               # one-click launcher for Windows
+├─ requirements.txt        # runtime note (no third-party packages)
+├─ CHANGELOG.md            # release history (Chinese and English)
+├─ ROADMAP.md              # maintenance direction and scope (Chinese and English)
 ├─ LICENSE                 # MIT License
-├─ hostcheck/              # Python 后端：采集、判定、历史、报告与本地服务
-├─ html/                   # 页面入口
-├─ css/                    # 样式
-├─ js/                     # 前端模块：路由、视图、扫描、抽屉、导出
+├─ hostcheck/              # Python backend: collection, rules, history, report, local server
+├─ html/                   # page entry
+├─ css/                    # styles
+├─ js/                     # frontend modules: router, views, scan, drawer, export
 ├─ docs/
-│  ├─ index.html           # 在线演示入口（GitHub Pages）
-│  ├─ css/                 # 演示静态样式
-│  ├─ js/                  # 演示静态脚本
-│  ├─ images/              # README 截图与架构图
-│  ├─ gif/                 # 演示 GIF
-│  └─ samples/             # 独立样例报告
-└─ .github/workflows/      # CI 与 Pages 部署工作流
+│  ├─ index.html           # static online demo (GitHub Pages)
+│  ├─ css/                 # demo styles
+│  ├─ js/                  # demo scripts
+│  ├─ images/              # README screenshots and architecture diagrams
+│  ├─ gif/                 # demo GIF
+│  └─ samples/             # standalone sample report
+└─ .github/workflows/      # CI and Pages deployment
 ```
 
-## 检测边界与已知限制
+## Scope and Limitations
 
-- 仅支持 Windows 10 / 11 x64，不支持 Windows 7、macOS 或 Linux。
-- 本工具是主机痕迹与配置检查工具，不是杀毒软件，也不替代 EDR、内存取证或磁盘取证。
-- 普通用户权限下，R-16 读取 Defender 排除项可能受篡改保护限制；程序会标记“未完成检查”并在报告中说明，不扣分。
-- R-18 只读取系统版本与 UBR 号并按内置版本表标注支持状态，不联网比对最新补丁。
-- 浏览器扩展与主页检查覆盖 Chrome / Edge，其他浏览器未纳入采集范围。
-- 规则基于明确的配置和命令行特征，存在被正常运维脚本、企业策略或第三方工具触发的可能；每条发现均提供误报说明与只读复核步骤。
-- 工具只做检查和解释，不自动修改注册表、不结束进程、不删除文件；处置需要使用者自行确认后手动完成。
+- Supports Windows 10 / 11 x64 only. Windows 7, macOS and Linux are not supported.
+- This is a host trace and configuration inspection tool, not an antivirus product, EDR, memory forensics or disk forensics tool.
+- Under a standard user account, R-16 may be blocked by tamper protection when reading Defender exclusions. The rule is marked as not completed and does not deduct points; the report explains this.
+- R-18 reads the Windows version and UBR from the registry and compares them with a built-in version table. It does not check the latest patches online.
+- Browser extension and homepage checks cover Chrome and Edge only.
+- Rules rely on explicit configuration and command-line features. Normal administration scripts, enterprise policies or third-party tools can trigger findings; every finding includes false-positive notes and read-only verification steps.
+- HOSTCHECK does not modify the registry, stop processes or delete files. Remediation is left to the user after manual confirmation.
 
-## 隐私说明
+## Privacy
 
-- 所有采集在本机完成，服务只监听 `127.0.0.1`。
-- 程序不发送遥测数据，不访问外部网络，不上传报告。
-- 历史记录与报告默认保存在程序目录，`data/` 和 `hostcheck-report.json` 已加入 `.gitignore`。
-- 在线演示为纯静态页面，使用内置示例数据，不读取真实系统信息。
+- All collection happens locally; the service binds to `127.0.0.1` only.
+- No telemetry, no external network requests, no report uploads.
+- History and reports are stored in the program directory by default; `data/` and `hostcheck-report.json` are ignored by Git.
+- The online demo is a static page using built-in sample data and does not access real system information.
 
-## 常见问题
+## FAQ
 
-**为什么普通用户下 R-16 显示“未完成检查”？**
+**Why does R-16 show “not completed” under a standard user?**
 
-Defender 排除项受篡改保护，普通用户读取会被拒绝。此时程序仍会通过只读查询确认实时防护状态；排除项部分标记为未完成检查，不计分，避免结果看起来正常但实际漏检。
+Defender exclusions are protected by tamper protection, so reading them as a standard user is denied. The tool still checks real-time protection through a read-only query; the exclusions part is marked as not completed and does not deduct points.
 
-**工具会自动修复检查出的问题吗？**
+**Does HOSTCHECK fix issues automatically?**
 
-不会。HOSTCHECK 的定位是只读体检，所有处置建议都需要使用者自行确认并手动执行，避免误删或误改系统配置。
+No. HOSTCHECK is read-only by design. Every recommendation requires manual confirmation and manual action, which avoids accidental deletion or configuration changes.
 
-**出现误报怎么办？**
+**What if a finding is a false positive?**
 
-先看发现详情中的“误报说明”和“人工复核（只读）”，按步骤核对任务来源、命令行、软件安装记录等。确认属于本人操作后，可在页面中标记为“已确认”或加入白名单。
+Read the “误报说明” (false-positive notes) and “人工复核（只读）” (read-only manual checks) in the finding detail, then verify task source, command line and installed software. If it is your own configuration, mark it as acknowledged or add it to the whitelist.
 
-**历史记录保存在哪里？**
+**Where is history stored?**
 
-运行 `app.py` 时保存在程序目录 `data/history/`，按主机和用户分文件；离线静态页面使用浏览器本地存储。清除本地数据会同时清空服务端历史记录。
+When running `app.py`, history is stored under `data/history/` in the program directory, separated by host and user. The static page falls back to browser local storage. Clearing local data also clears server-side history.
 
-**可以导入旧的检查结果吗？**
+**Can I import an older result?**
 
-可以。在页面中选择“导入已有报告”，导入 HOSTCHECK 生成的 JSON 报告；也可以在设置中导出 JSON 留档。
+Yes. Use “导入已有报告” on the page and select a JSON report generated by HOSTCHECK. JSON reports can also be exported from the settings page.
 
-## 持续集成
+## Continuous Integration
 
-仓库包含两个 GitHub Actions 工作流：
+Two GitHub Actions workflows are included:
 
-- `ci.yml`：检查 Python 编译、JavaScript 语法、静态资源访问和本机服务健康接口。
-- `pages.yml`：在仓库 Settings → Pages 中将 Source 设为 GitHub Actions 后，部署 `docs/` 下的静态在线演示。
+- `ci.yml`: checks Python compilation, JavaScript syntax, static asset responses and the local health endpoint.
+- `pages.yml`: deploys the static demo under `docs/` after Settings → Pages → Source is set to GitHub Actions.
 
-## 版本记录与路线图
+## Changelog and Roadmap
 
-- [CHANGELOG.md](CHANGELOG.md)：版本变更记录。
-- [ROADMAP.md](ROADMAP.md)：后续维护方向与明确不做的事项。
+- [CHANGELOG.md](CHANGELOG.md): release history.
+- [ROADMAP.md](ROADMAP.md): maintenance direction and explicit non-goals.
 
 ## License
 
