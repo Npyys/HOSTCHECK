@@ -7,11 +7,11 @@ English | [中文](README_ZH.md)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-4B584F?style=flat-square)
 ![Version](https://img.shields.io/badge/version-v1.0.0-A9651A?style=flat-square)
 
-A local, read-only host inspection tool for Windows 10 / 11. Version `v1.0.0`, Python 3.10+, standard library only, MIT License.
+HOSTCHECK is a local, read-only host inspection tool for Windows 10 / 11. It is for the question every Windows user eventually asks: **“Has my computer been compromised?”** Version `v1.0.0` requires Python 3.10+ and uses only the standard library. MIT License.
 
-HOSTCHECK organizes common intrusion traces and risky configurations into 18 explainable rules covering startup persistence, accounts, remote access, network settings, browser extensions, certificates and protection. Click “开始检查” (Start check) and the tool collects data locally, evaluates every rule, and produces a score with evidence locations, reasoning, false-positive notes and read-only manual verification steps. It does not modify system settings, does not auto-remediate, does not access the network and does not upload data.
+It packages common intrusion traces and risky configurations into 18 explainable rules across startup persistence, accounts, remote access, network settings, browser extensions, certificates, and protection. Click “开始检查” (Start check) and HOSTCHECK collects data locally, evaluates every rule, and returns a score with evidence locations, reasoning, false-positive notes, and read-only manual verification steps. It does not modify system settings, auto-remediate, access the network, or upload data.
 
-**Online demo**: after GitHub Pages is enabled, use the repository Pages URL; or open [`docs/index.html`](docs/index.html) directly for the static demo. The demo uses built-in sample data and never reads the local machine.
+**Online demo**: https://wpd623.github.io/HOSTCHECK/ · [static demo source](docs/index.html). The demo uses built-in sample data and never reads the local machine.
 
 ![HOSTCHECK demo](docs/gif/demo.gif)
 
